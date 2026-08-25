@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>flashcard</title>
+    <style>
+    /* Utilisation d'une police moderne et suppression des marges de base */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #7c9bc8 0%, #c3cfe2 100%);
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #2b5f92;
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    /* Style du compteur */
+    #counter {
+      font-size: 0.9rem;
+      color: #7f8c8d;
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Style de la carte moderne */
+    .card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 500px;
+      cursor: pointer;
+      display: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #34495e;
+      font-size: 1.25rem;
+      border-bottom: 2px solid #f1f2f6;
+      padding-bottom: 10px;
+    }
+
+    .card p {
+      color: #2c3e50;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    /* Style de la réponse cachée/affichée */
+    .answer {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px dashed #dfe4ea;
+      color: #2980b9;
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+       /* Style unifié pour les boutons de navigation */
+    .btn-nav {
+      color: white;
+      border: none;
+      padding: 12px 15px;
+      width: 140px; /* Largeur fixe pour les deux */
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-nav:hover {
+      opacity: 0.85; /* Petit effet au survol pour les deux boutons */
+    }
+
+    .btn-nav:active {
+      transform: scale(0.98); /* Petit effet de clic pour les deux */
+    }
+    
+  </style>
+</head>
+<body> 
+   <h1>flashcards</h1>
+     <div id="counter" style="margin-bottom: 10px; font-weight: bold; color: #555;"></div>
+    <div class="card active">
+        <h2>Question 1</h2>
+        <p>Qu'est-ce que la conscience de soi selon Descartes ?</p>
+        <p class="answer hidden">Reponse : Le "Cogito, ergo sum" (je pense donc je suis).</p>
+    </div>
+    
+    <div class="card">
+        <h2>Question 2</h2>
+        <p>Que signifie le "Cogito, ergo sum" ?</p>
+        <p class="answer hidden">Reponse : "Je pense, donc je suis" .</p>
+    </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 25px;">
+          <button id="prev-btn" class="btn-nav" style="background-color: #95a5a6;">Precedente</button>
+    <button id="next-btn" class="btn-nav" style="background-color: #3498db;">Suivante</button>
+
+    </div>
+
+      <script>
+    const cards = document.querySelectorAll('.card');
+    const nextBtn = document.getElementById('next-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const counter = document.getElementById('counter');
+    let currentIndex = 0;
+
+    function updateCounter() {
+      counter.textContent = `Carte ${currentIndex + 1} / ${cards.length}`;
+    }
+
+    updateCounter();
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const answer = card.querySelector('.answer');
+        answer.classList.toggle('hidden');
+      });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      cards[currentIndex].classList.remove('active');
+      cards[currentIndex].querySelector('.answer').classList.add('hidden');
+      currentIndex = (currentIndex + 1) % cards.length;
+      cards[currentIndex].classList.add('active');
+      updateCounter();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      cards[currentIndex].classList.remove('active');
+      cards[currentIndex].querySelector('.answer').classList.add('hidden');
+      currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+      cards[currentIndex].classList.add('active');
+      updateCounter();
+    });
+  </script>
+</body>
+</html>
